@@ -134,10 +134,6 @@ The project uses a comprehensive music store database with 11 interconnected tab
     └── Raw-Music Store Analysis-SQL Project.zip # Original resources
 ```
 
-### 🌟 **Quick Navigation for Recruiters:**
-- **📊 [SQL Queries & Results Showcase](documentation/SQL_Queries_and_Results.md)** - Complete analysis with SQL queries, results, and visualizations
-- **📈 [Key Business Insights](documentation/Key_Analysis_Results.md)** - Executive summary of findings
-- **🔧 [Database Schema](documentation/MusicDatabaseSchema.png)** - Visual database structure
 
 ## 🎓 Learning Outcomes
 
