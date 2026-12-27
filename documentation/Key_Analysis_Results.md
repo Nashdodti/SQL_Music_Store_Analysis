@@ -30,6 +30,8 @@ ORDER BY total_spending DESC
 LIMIT 1;
 ```
 
+**Result**: R Madhav from the Czech Republic, who spent $144.54.
+
 **Business Impact**: Identify VIP customers for exclusive offers and retention programs.
 
 ---
@@ -45,6 +47,8 @@ ORDER BY InvoiceTotal DESC
 LIMIT 1;
 ```
 
+**Result**: Prague, with $273.24 in sales.
+
 **Business Impact**: Data-driven location selection maximizes ROI on marketing events.
 
 ---
@@ -56,7 +60,7 @@ LIMIT 1;
 SELECT DISTINCT email, first_name, last_name
 FROM customer
 JOIN invoice ON customer.customer_id = invoice.customer_id
-JOIN invoiceline ON invoice.invoice_id = invoiceline.invoice_id
+JOIN invoice_line ON invoice.invoice_id = invoice_line.invoice_id
 WHERE track_id IN(
     SELECT track_id FROM track
     JOIN genre ON track.genre_id = genre.genre_id
@@ -65,12 +69,14 @@ WHERE track_id IN(
 ORDER BY email;
 ```
 
+**Result**: All 59 customers have bought at least one rock song.
+
 **Business Impact**: Genre-specific marketing campaigns increase conversion rates.
 
 ---
 
 ### 4. **Advanced: Customer Spending by Artist** ⭐
-*Business Question: How much has each customer spent on specific artists?*
+*Business Question: How much has each customer spent on the best-selling artist?*
 
 ```sql
 WITH best_selling_artist AS (
@@ -95,6 +101,8 @@ JOIN best_selling_artist bsa ON bsa.artist_id = alb.artist_id
 GROUP BY 1,2,3,4
 ORDER BY 5 DESC;
 ```
+
+**Result**: Queen is the best-selling artist, with $190.08 in sales to 43 customers. Hugh O'Reilly spent the most, $27.72.
 
 **Business Impact**: Personalized artist recommendations and cross-selling opportunities.
 

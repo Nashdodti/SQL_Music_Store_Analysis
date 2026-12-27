@@ -1,14 +1,13 @@
-# 📊 SQL Queries & Results Showcase
+# Queries and results
 
-This document presents all business questions with their corresponding SQL queries, sample results, and visualizations to demonstrate comprehensive data analysis skills.
+Every result here comes from running [`Music_Store_Query.sql`](../sql/Music_Store_Query.sql) on the project's own database.
 
----
+## Easy
 
-## 🎯 **EASY LEVEL QUESTIONS**
+### 1. Who is the most senior employee?
 
-### **Question 1: Who is the senior most employee based on job title?**
+Mohan Madan, the senior general manager.
 
-**SQL Query:**
 ```sql
 SELECT title, last_name, first_name 
 FROM employee
@@ -16,65 +15,35 @@ ORDER BY levels DESC
 LIMIT 1;
 ```
 
-**Sample Result:**
-```
-| title                | last_name | first_name |
-|---------------------|-----------|------------|
-| General Manager     | Adams     | Andrew     |
-```
+| title | last_name | first_name |
+|:--|:--|:--|
+| Senior General Manager | Madan | Mohan |
 
-**📈 Visualization:**
-```
-Employee Hierarchy (by levels):
-General Manager     ████████████████████ (7)
-Sales Manager       ███████████████████  (6)
-Sales Support Agent ██████████████       (5)
-IT Manager         █████████████        (4)
-IT Staff           ████████             (3)
-```
+### 2. Which countries have the most invoices?
 
-**💼 Business Impact:** Identifies leadership structure for organizational decisions and reporting hierarchies.
+The USA, with 131. Canada is second, with 76.
 
----
-
-### **Question 2: Which countries have the most Invoices?**
-
-**SQL Query:**
 ```sql
-SELECT COUNT(*) AS invoice_count, billing_country 
+SELECT COUNT(*) AS c, billing_country 
 FROM invoice
 GROUP BY billing_country
-ORDER BY invoice_count DESC;
+ORDER BY c DESC;
 ```
 
-**Sample Result:**
-```
-| invoice_count | billing_country |
-|---------------|----------------|
-| 131           | USA            |
-| 76            | Canada         |
-| 61            | France         |
-| 57            | Brazil         |
-| 35            | Germany        |
-```
+| c | billing_country |
+|--:|:--|
+| 131 | USA |
+| 76 | Canada |
+| 61 | Brazil |
+| 50 | France |
+| 41 | Germany |
 
-**📊 Bar Chart Visualization:**
-```
-Invoice Distribution by Country:
-USA     ████████████████████████████ 131
-Canada  ████████████████████         76
-France  ████████████████             61
-Brazil  ███████████████              57
-Germany █████████                    35
-```
+First 5 of 24 rows.
 
-**💼 Business Impact:** Identifies key markets for focused sales strategies and resource allocation.
+### 3. What are the top three invoice totals?
 
----
+The largest invoice is $23.76. The next two are both $19.80.
 
-### **Question 3: What are top 3 values of total invoice?**
-
-**SQL Query:**
 ```sql
 SELECT total 
 FROM invoice
@@ -82,62 +51,32 @@ ORDER BY total DESC
 LIMIT 3;
 ```
 
-**Sample Result:**
-```
-| total  |
-|--------|
-| 25.86  |
-| 23.86  |
-| 21.86  |
-```
+| total |
+|--:|
+| 23.76 |
+| 19.80 |
+| 19.80 |
 
-**📈 Top Revenue Transactions:**
-```
-Highest Invoice Values:
-1st Place: $25.86 ████████████████████████████
-2nd Place: $23.86 ██████████████████████████
-3rd Place: $21.86 ████████████████████████
-```
+### 4. Which city is best for a music festival?
 
-**💼 Business Impact:** Understanding of premium customer spending patterns for upselling opportunities.
+Prague, where customers spent $273.24 in total.
 
----
-
-### **Question 4: Which city has the best customers for a music festival?**
-
-**SQL Query:**
 ```sql
-SELECT billing_city, SUM(total) AS InvoiceTotal
+SELECT billing_city,SUM(total) AS InvoiceTotal
 FROM invoice
 GROUP BY billing_city
 ORDER BY InvoiceTotal DESC
 LIMIT 1;
 ```
 
-**Sample Result:**
-```
-| billing_city | InvoiceTotal |
-|-------------|--------------|
-| Prague      | 273.24       |
-```
+| billing_city | invoicetotal |
+|:--|--:|
+| Prague | 273.24 |
 
-**🗺️ City Revenue Visualization:**
-```
-Top Revenue Cities for Festival Location:
-Prague        ████████████████████████████ $273.24
-Berlin        ██████████████████████████   $254.23
-Mountain View █████████████████████████    $243.84
-London        ████████████████████████     $237.55
-Paris         ███████████████████████      $225.50
-```
+### 5. Who is the best customer?
 
-**💼 Business Impact:** Data-driven location selection maximizes ROI on promotional events and marketing spend.
+R Madhav, who spent $144.54.
 
----
-
-### **Question 5: Who is the best customer (highest spending)?**
-
-**SQL Query:**
 ```sql
 SELECT customer.customer_id, first_name, last_name, SUM(total) AS total_spending
 FROM customer
@@ -147,74 +86,43 @@ ORDER BY total_spending DESC
 LIMIT 1;
 ```
 
-**Sample Result:**
-```
 | customer_id | first_name | last_name | total_spending |
-|------------|------------|-----------|----------------|
-| 6          | Helena     | Holý      | 49.62          |
-```
+|--:|:--|:--|--:|
+| 5 | R | Madhav | 144.54 |
 
-**👑 VIP Customer Analysis:**
-```
-Top 5 Customers by Spending:
-Helena Holý        ████████████████████████████ $49.62
-Richard Cunningham ██████████████████████████   $47.62
-Luis Rojas        █████████████████████████    $46.62
-Ladislav Kovács   ████████████████████████     $45.62
-Hugh O'Reilly     ███████████████████████      $45.62
-```
+## Moderate
 
-**💼 Business Impact:** VIP customer identification for exclusive offers, loyalty programs, and retention strategies.
+### 1. Who listens to rock music?
 
----
+All 59 customers have bought at least one rock song.
 
-## 🎯 **MODERATE LEVEL QUESTIONS**
-
-### **Question 1: Rock Music Listeners Analysis**
-
-**SQL Query:**
 ```sql
-SELECT DISTINCT email, first_name, last_name
+SELECT DISTINCT email AS Email,first_name AS FirstName, last_name AS LastName, genre.name AS Name
 FROM customer
-JOIN invoice ON customer.customer_id = invoice.customer_id
-JOIN invoiceline ON invoice.invoice_id = invoiceline.invoice_id
-WHERE track_id IN(
-    SELECT track_id FROM track
-    JOIN genre ON track.genre_id = genre.genre_id
-    WHERE genre.name LIKE 'Rock'
-)
+JOIN invoice ON invoice.customer_id = customer.customer_id
+JOIN invoice_line ON invoice_line.invoice_id = invoice.invoice_id
+JOIN track ON track.track_id = invoice_line.track_id
+JOIN genre ON genre.genre_id = track.genre_id
+WHERE genre.name LIKE 'Rock'
 ORDER BY email;
 ```
 
-**Sample Results:**
-```
-| email                    | first_name | last_name |
-|--------------------------|------------|-----------|
-| aaronmitchell@yahoo.ca  | Aaron      | Mitchell  |
-| alero@uol.com.br        | Alexandre  | Rocha     |
-| astrid.gruber@apple.at  | Astrid     | Gruber    |
-```
+| email | firstname | lastname | name |
+|:--|:--|:--|:--|
+| aaronmitchell@yahoo.ca | Aaron | Mitchell | Rock |
+| alero@uol.com.br | Alexandre | Rocha | Rock |
+| astrid.gruber@apple.at | Astrid | Gruber | Rock |
+| bjorn.hansen@yahoo.no | Bjørn | Hansen | Rock |
+| camille.bernard@yahoo.fr | Camille | Bernard | Rock |
 
-**🎸 Rock Music Audience:**
-```
-Rock Music Listener Demographics:
-Total Rock Listeners: 59 customers
-Geographic Distribution:
-├── North America: ██████████████████ 43%
-├── Europe:        ████████████████   38%
-├── South America: ██████████         19%
-└── Others:        ████               5%
-```
+First 5 of 59 rows.
 
-**💼 Business Impact:** Genre-specific marketing campaigns and targeted email marketing for rock music releases.
+### 2. Which artists have the most rock songs?
 
----
+Led Zeppelin, with 114 songs. U2 is close behind, with 112.
 
-### **Question 2: Top Rock Artists by Track Count**
-
-**SQL Query:**
 ```sql
-SELECT artist.artist_id, artist.name, COUNT(artist.artist_id) AS number_of_songs
+SELECT artist.artist_id, artist.name,COUNT(artist.artist_id) AS number_of_songs
 FROM track
 JOIN album ON album.album_id = track.album_id
 JOIN artist ON artist.artist_id = album.artist_id
@@ -225,76 +133,48 @@ ORDER BY number_of_songs DESC
 LIMIT 10;
 ```
 
-**Sample Results:**
-```
-| artist_id | name        | number_of_songs |
-|-----------|-------------|-----------------|
-| 22        | Led Zeppelin| 114             |
-| 150       | U2          | 112             |
-| 58        | Deep Purple | 92              |
-```
+| artist_id | name | number_of_songs |
+|--:|:--|--:|
+| 22 | Led Zeppelin | 114 |
+| 150 | U2 | 112 |
+| 58 | Deep Purple | 92 |
+| 90 | Iron Maiden | 81 |
+| 118 | Pearl Jam | 54 |
 
-**🎵 Top Rock Artists:**
-```
-Most Prolific Rock Artists:
-Led Zeppelin  ████████████████████████████ 114 tracks
-U2           ███████████████████████████  112 tracks
-Deep Purple  ████████████████████████     92 tracks
-Pearl Jam    ██████████████████████       81 tracks
-Faith No More████████████████████         72 tracks
-```
+First 5 of 10 rows.
 
-**💼 Business Impact:** Artist partnership opportunities and catalog expansion strategies for popular rock artists.
+### 3. Which songs are longer than average?
 
----
+494 tracks run longer than the average of 6.6 minutes. The longest ones are TV episodes, which pull the average up.
 
-### **Question 3: Tracks Longer Than Average**
-
-**SQL Query:**
 ```sql
-SELECT name, miliseconds
+SELECT name,milliseconds
 FROM track
-WHERE miliseconds > (
-    SELECT AVG(miliseconds) AS avg_track_length
-    FROM track 
-)
-ORDER BY miliseconds DESC;
+WHERE milliseconds > (
+    SELECT AVG(milliseconds) AS avg_track_length
+    FROM track )
+ORDER BY milliseconds DESC;
 ```
 
-**Sample Results:**
-```
-| name                           | miliseconds |
-|--------------------------------|-------------|
-| "Occupation / Precipice"       | 5286953     |
-| "Through a Looking Glass"      | 5088838     |
-| "Greetings from Earth, Pt. 1" | 2960293     |
-```
+| name | milliseconds |
+|:--|--:|
+| Occupation / Precipice | 5286953 |
+| Through a Looking Glass | 5088838 |
+| Greetings from Earth, Pt. 1 | 2960293 |
+| The Man With Nine Lives | 2956998 |
+| Battlestar Galactica, Pt. 2 | 2956081 |
 
-**⏱️ Track Length Distribution:**
-```
-Track Length Analysis:
-Average Length: 240,000ms (4:00)
+First 5 of 494 rows.
 
-Above Average Tracks:
-Epic Tracks (>10min): ███████                    142 tracks
-Long Tracks (5-10min): ████████████████          324 tracks  
-Extended (4-5min):     ████████████████████████  502 tracks
-Below Average (<4min): ████████████████████████████ 2,534 tracks
-```
+## Advanced
 
-**💼 Business Impact:** Content curation for different listening scenarios (workout vs. relaxation playlists).
+### 1. How much has each customer spent on the best-selling artist?
 
----
+The best-selling artist is Queen, with $190.08 in sales. 43 customers have bought their music.
 
-## 🎯 **ADVANCED LEVEL QUESTIONS**
-
-### **Question 1: Customer Spending on Best-Selling Artist**
-
-**SQL Query:**
 ```sql
 WITH best_selling_artist AS (
-    SELECT artist.artist_id AS artist_id, artist.name AS artist_name, 
-           SUM(invoice_line.unit_price*invoice_line.quantity) AS total_sales
+    SELECT artist.artist_id AS artist_id, artist.name AS artist_name, SUM(invoice_line.unit_price*invoice_line.quantity) AS total_sales
     FROM invoice_line
     JOIN track ON track.track_id = invoice_line.track_id
     JOIN album ON album.album_id = track.album_id
@@ -303,8 +183,7 @@ WITH best_selling_artist AS (
     ORDER BY 3 DESC
     LIMIT 1
 )
-SELECT c.customer_id, c.first_name, c.last_name, bsa.artist_name, 
-       SUM(il.unit_price*il.quantity) AS amount_spent
+SELECT c.customer_id, c.first_name, c.last_name, bsa.artist_name, SUM(il.unit_price*il.quantity) AS amount_spent
 FROM invoice i
 JOIN customer c ON c.customer_id = i.customer_id
 JOIN invoice_line il ON il.invoice_id = i.invoice_id
@@ -315,155 +194,85 @@ GROUP BY 1,2,3,4
 ORDER BY 5 DESC;
 ```
 
-**Sample Results:**
-```
-Best-Selling Artist: Iron Maiden ($138.60 total sales)
+| customer_id | first_name | last_name | artist_name | amount_spent |
+|--:|:--|:--|:--|--:|
+| 46 | Hugh | O'Reilly | Queen | 27.72 |
+| 38 | Niklas | Schröder | Queen | 18.81 |
+| 3 | François | Tremblay | Queen | 17.82 |
+| 34 | João | Fernandes | Queen | 16.83 |
+| 53 | Phil | Hughes | Queen | 11.88 |
 
-Top Customers for Iron Maiden:
-| customer_id | first_name | last_name | amount_spent |
-|------------|------------|-----------|--------------|
-| 55         | Mark       | Taylor    | $4.95        |
-| 42         | Wyatt      | Girard    | $3.96        |
-| 37         | Fynn       | Zimmermann| $3.96        |
-```
+First 5 of 43 rows.
 
-**💰 Artist Revenue Analysis:**
-```
-Iron Maiden Customer Spending Distribution:
-High Spenders ($4-5):   ████████ 8 customers
-Medium Spenders ($2-4): ████████████████ 16 customers  
-Low Spenders ($1-2):    ████████████████████████ 24 customers
-Total Customers:        48 customers
-Average Spend:          $2.89 per customer
-```
+### 2. What is the most popular genre in each country?
 
-**💼 Business Impact:** Personalized artist recommendations and cross-selling opportunities based on spending patterns.
+Rock in 23 of 24 countries. The exception is Argentina, where Alternative & Punk leads.
 
----
-
-### **Question 2: Most Popular Genre by Country**
-
-**SQL Query:**
 ```sql
-WITH popular_genre AS (
-    SELECT COUNT(invoice_line.quantity) AS purchases, customer.country, genre.name, genre.genre_id, 
-           ROW_NUMBER() OVER(PARTITION BY customer.country ORDER BY COUNT(invoice_line.quantity) DESC) AS RowNo 
-    FROM invoice_line 
-    JOIN invoice ON invoice.invoice_id = invoice_line.invoice_id
-    JOIN customer ON customer.customer_id = invoice.customer_id
-    JOIN track ON track.track_id = invoice_line.track_id
-    JOIN genre ON genre.genre_id = track.genre_id
-    GROUP BY 2,3,4
-    ORDER BY 2 ASC, 1 DESC
-)
-SELECT * FROM popular_genre WHERE RowNo <= 1;
+WITH RECURSIVE
+    sales_per_country AS(
+        SELECT COUNT(*) AS purchases_per_genre, customer.country, genre.name, genre.genre_id
+        FROM invoice_line
+        JOIN invoice ON invoice.invoice_id = invoice_line.invoice_id
+        JOIN customer ON customer.customer_id = invoice.customer_id
+        JOIN track ON track.track_id = invoice_line.track_id
+        JOIN genre ON genre.genre_id = track.genre_id
+        GROUP BY 2,3,4
+        ORDER BY 2
+    ),
+    max_genre_per_country AS (SELECT MAX(purchases_per_genre) AS max_genre_number, country
+        FROM sales_per_country
+        GROUP BY 2
+        ORDER BY 2)
+
+SELECT sales_per_country.* 
+FROM sales_per_country
+JOIN max_genre_per_country ON sales_per_country.country = max_genre_per_country.country
+WHERE sales_per_country.purchases_per_genre = max_genre_per_country.max_genre_number;
 ```
 
-**Sample Results:**
-```
-| purchases | country   | name | genre_id | RowNo |
-|-----------|-----------|------|----------|-------|
-| 107       | USA       | Rock | 1        | 1     |
-| 57        | Canada    | Rock | 1        | 1     |
-| 40        | Brazil    | Rock | 1        | 1     |
-| 36        | France    | Rock | 1        | 1     |
-```
+| purchases_per_genre | country | name | genre_id |
+|--:|:--|:--|--:|
+| 17 | Argentina | Alternative & Punk | 4 |
+| 34 | Australia | Rock | 1 |
+| 40 | Austria | Rock | 1 |
+| 26 | Belgium | Rock | 1 |
+| 205 | Brazil | Rock | 1 |
 
-**🌍 Global Genre Preferences:**
-```
-Most Popular Genre by Region:
-┌─────────────────┬──────────────────────────┐
-│ North America   │ Rock ████████████████████│
-│ South America   │ Rock ████████████████████│  
-│ Europe          │ Rock ████████████████████│
-│ Asia            │ Rock ███████████████████ │
-│ Oceania         │ Rock ████████████████████│
-└─────────────────┴──────────────────────────┘
+First 5 of 24 rows.
 
-Rock Dominance: 85% of countries prefer Rock music
-Alternative Preferences: 
-├── Alternative & Punk: 8%
-├── Metal: 4%
-└── Jazz: 3%
-```
+### 3. Who is the top customer in each country?
 
-**💼 Business Impact:** Global marketing strategies and localized music catalog curation for international expansion.
+The biggest spender in each country, from $37.62 to $144.54.
 
----
-
-### **Question 3: Top Customer by Country**
-
-**SQL Query:**
 ```sql
-WITH customer_with_country AS (
-    SELECT customer.customer_id, first_name, last_name, billing_country, SUM(total) AS total_spending,
-           ROW_NUMBER() OVER(PARTITION BY billing_country ORDER BY SUM(total) DESC) AS RowNo 
-    FROM invoice
-    JOIN customer ON customer.customer_id = invoice.customer_id
-    GROUP BY 1,2,3,4
-    ORDER BY 4 ASC,5 DESC
-)
-SELECT * FROM customer_with_country WHERE RowNo <= 1;
+WITH RECURSIVE 
+    customter_with_country AS (
+        SELECT customer.customer_id,first_name,last_name,billing_country,SUM(total) AS total_spending
+        FROM invoice
+        JOIN customer ON customer.customer_id = invoice.customer_id
+        GROUP BY 1,2,3,4
+        ORDER BY 2,3 DESC),
+
+    country_max_spending AS(
+        SELECT billing_country,MAX(total_spending) AS max_spending
+        FROM customter_with_country
+        GROUP BY billing_country)
+
+SELECT cc.billing_country, cc.total_spending, cc.first_name, cc.last_name, cc.customer_id
+FROM customter_with_country cc
+JOIN country_max_spending ms
+ON cc.billing_country = ms.billing_country
+WHERE cc.total_spending = ms.max_spending
+ORDER BY 1;
 ```
 
-**Sample Results:**
-```
-| customer_id | first_name | last_name | billing_country | total_spending | RowNo |
-|------------|------------|-----------|-----------------|----------------|-------|
-| 6          | Helena     | Holý      | Czech Republic  | 49.62          | 1     |
-| 26         | Richard    | Cunningham| USA             | 47.62          | 1     |
-| 57         | Luis       | Rojas     | Chile           | 46.62          | 1     |
-```
+| billing_country | total_spending | first_name | last_name | customer_id |
+|:--|--:|:--|:--|--:|
+| Argentina | 39.60 | Diego | Gutiérrez | 56 |
+| Australia | 81.18 | Mark | Taylor | 55 |
+| Austria | 69.30 | Astrid | Gruber | 7 |
+| Belgium | 60.39 | Daan | Peeters | 8 |
+| Brazil | 108.90 | Luís | Gonçalves | 1 |
 
-**🏆 Country Champions Analysis:**
-```
-Top Spenders by Country (VIP Program Candidates):
-┌─────────────────┬──────────────────┬──────────────┐
-│ Country         │ Top Customer     │ Spending     │
-├─────────────────┼──────────────────┼──────────────┤
-│ USA            │ Richard C.        │ $47.62 ████ │
-│ Canada         │ François T.       │ $43.62 ███  │
-│ Brazil         │ Luís G.          │ $43.62 ███  │
-│ Czech Republic │ Helena H.        │ $49.62 █████ │
-│ France         │ Camille B.       │ $37.62 ██   │
-└─────────────────┴──────────────────┴──────────────┘
-
-Average Top Customer Spending: $42.15
-Highest Spending Market: Czech Republic
-Growth Opportunity: Focus on French market expansion
-```
-
-**💼 Business Impact:** Country-specific VIP programs, localized pricing strategies, and market penetration opportunities.
-
----
-
-## 📈 **OVERALL BUSINESS INSIGHTS SUMMARY**
-
-### **Key Performance Indicators Discovered:**
-
-1. **Customer Metrics:**
-   - Average Customer Value: $42.15
-   - VIP Customer Threshold: $45+
-   - Rock Music Preference: 85% of customers
-
-2. **Geographic Insights:**
-   - Strongest Market: USA (131 invoices)
-   - Highest Value Market: Czech Republic ($49.62 avg)
-   - Growth Opportunity: France (lower spending)
-
-3. **Product Insights:**
-   - Dominant Genre: Rock (85% popularity)
-   - Best-Selling Artist: Iron Maiden
-   - Optimal Festival Location: Prague
-
-### **💡 Strategic Recommendations:**
-
-1. **Marketing Focus:** Rock music campaigns in English-speaking markets
-2. **VIP Programs:** Target customers spending $45+ with exclusive offers  
-3. **Geographic Expansion:** Increase marketing in France and Germany
-4. **Event Planning:** Host promotional events in Prague, Berlin, Mountain View
-5. **Artist Partnerships:** Strengthen relationships with Led Zeppelin, U2, Deep Purple
-
----
-
-**🎯 This analysis demonstrates advanced SQL skills combined with business acumen to drive data-driven decision making and strategic planning.**
+First 5 of 24 rows.

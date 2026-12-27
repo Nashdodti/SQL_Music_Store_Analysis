@@ -15,13 +15,13 @@ Before running this project, ensure you have:
 CREATE DATABASE music_store_analysis;
 ```
 
-### Step 2: Import Database Schema
+### Step 2: Load the Database
 ```bash
 # Navigate to the project directory
 cd SQL_Music_Store_Analysis
 
-# Import the database structure
-psql -U your_username -d music_store_analysis -f sql/Music_Store_database.sql
+# Load the tables and data (the file is a PostgreSQL backup, so it needs pg_restore)
+pg_restore -U your_username --no-owner -d music_store_analysis sql/Music_Store_database.sql
 ```
 
 ### Step 3: Run Analysis Queries
@@ -68,17 +68,17 @@ psql -U your_username -d music_store_analysis -f sql/Music_Store_Query.sql
 
 ## 🔍 Query Categories Explained
 
-### **Easy Level** (Lines 1-45)
+### **Easy Level** (Lines 1-50)
 - Basic SELECT statements
 - Simple JOINs and aggregations
 - Fundamental SQL concepts
 
-### **Moderate Level** (Lines 46-150)
+### **Moderate Level** (Lines 51-108)
 - Multi-table JOINs
 - Subqueries and filtering
 - Intermediate analytical queries
 
-### **Advanced Level** (Lines 151-231)
+### **Advanced Level** (Lines 109-231)
 - Complex CTEs (Common Table Expressions)
 - Window functions and partitioning
 - Recursive queries

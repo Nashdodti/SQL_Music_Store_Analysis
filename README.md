@@ -13,7 +13,9 @@ Eleven business questions about a digital music store, answered with SQL. The da
 - **The USA buys most often**, with 131 invoices. Canada comes next, with 76.
 - **Rock wins almost everywhere.** It's the top genre in 23 of 24 countries, and all 59 customers have bought some.
 - **Queen is the best-selling artist**, with $190 in sales. Led Zeppelin has the most rock songs in the store, 114.
-- **The best customer is František Wichterlová** from the Czech Republic, who spent $144.54.
+- **The best customer is R Madhav** from the Czech Republic, who spent $144.54.
+
+Every query and its result is on the [results page](documentation/SQL_Queries_and_Results.md).
 
 ## The questions
 
@@ -40,7 +42,7 @@ createdb music_store
 pg_restore --no-owner -d music_store sql/Music_Store_database.sql
 ```
 
-Then open `sql/Music_Store_Query.sql` in pgAdmin and run the queries one at a time. The same data is also in `data/` as CSV files.
+Then open `sql/Music_Store_Query.sql` in pgAdmin and run the queries. The tables are also in `data/` as CSV files.
 
 **Used:** PostgreSQL, joins, subqueries, CTEs, window functions, recursive queries.
 
