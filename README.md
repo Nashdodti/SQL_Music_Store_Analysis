@@ -1,142 +1,47 @@
-# 🎵 Music Store Data Analysis Project
+# Music store analysis in SQL
 
-## 📋 Project Overview
+Eleven business questions about a digital music store, answered with SQL. The data covers 614 invoices from 59 customers, between 2017 and 2020.
 
-This project demonstrates advanced SQL skills through comprehensive analysis of a digital music store database. As a high school student passionate about data analytics, I developed this project to showcase my ability to work with complex databases, write efficient SQL queries, and derive meaningful business insights from data.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/cities-dark.svg">
+  <img src="documentation/images/cities-light.svg" alt="Total sales in the top five cities: Prague $273, Mountain View $169, London $166, Berlin $158, Paris $151" width="560">
+</picture>
 
-### 🎯 Problem Statement
+## What the data shows
 
-A digital music store needs to understand their business performance and customer behavior to make data-driven decisions. The challenge is to analyze their sales data, customer preferences, and operational metrics to provide actionable insights for business growth.
+- **Prague is the best city for a music festival.** Customers there spent $273, far ahead of second place.
+- **The USA buys most often**, with 131 invoices. Canada comes next, with 76.
+- **Rock wins almost everywhere.** It's the top genre in 23 of 24 countries, and all 59 customers have bought some.
+- **Queen is the best-selling artist**, with $190 in sales. Led Zeppelin has the most rock songs in the store, 114.
+- **The best customer is František Wichterlová** from the Czech Republic, who spent $144.54.
 
-### 🔍 Business Questions Addressed
+## The questions
 
-This analysis answers critical business questions across three difficulty levels:
+| Level | Questions |
+|:--|:--|
+| **Easy** | Most senior employee, countries with the most invoices, top three invoices, best city, best customer |
+| **Moderate** | Everyone who listens to rock, top ten rock bands, songs longer than average |
+| **Advanced** | Spending on the best-selling artist, top genre in each country, top customer in each country |
 
-#### **Easy Level Questions:**
-- Who is the senior most employee based on job title?
-- Which countries have the most invoices?
-- What are the top 3 values of total invoices?
-- Which city has the best customers for a promotional music festival?
-- Who is the best customer (highest spending)?
+The last two are each solved in two ways, with a window function and with a recursive query.
 
-#### **Moderate Level Questions:**
-- Who are all the Rock music listeners (email, name, genre)?
-- Which artists have written the most rock music?
-- Which tracks are longer than average song length?
+## The database
 
-#### **Advanced Level Questions:**
-- How much has each customer spent on each artist?
-- What is the most popular music genre for each country?
-- Who is the top spending customer in each country?
+Eleven linked tables cover customers, invoices, tracks, albums, artists, genres, playlists and employees.
 
-## 🛠️ Technical Skills Demonstrated
+![Diagram of the eleven tables and how they link](documentation/MusicDatabaseSchema.png)
 
-### **SQL Techniques Used:**
-- **Complex JOINs**: Inner joins across multiple tables (up to 6 tables)
-- **Aggregate Functions**: SUM, COUNT, AVG, MAX
-- **Window Functions**: ROW_NUMBER(), PARTITION BY
-- **Subqueries**: Nested queries and correlated subqueries
-- **Common Table Expressions (CTEs)**: Both regular and recursive CTEs
-- **Advanced Filtering**: WHERE, HAVING, LIKE operators
-- **Sorting & Limiting**: ORDER BY, LIMIT clauses
-- **Data Grouping**: GROUP BY with multiple columns
+## Run it
 
-### **Database Concepts:**
-- Relational database design understanding
-- Primary and foreign key relationships
-- Data normalization principles
-- Query optimization techniques
+You need PostgreSQL. The database file is a backup, so load it with `pg_restore`:
 
-## 📊 Database Schema
-
-The project uses a comprehensive music store database with 11 interconnected tables:
-
-![Database Schema](documentation/MusicDatabaseSchema.png)
-
-### **Key Tables:**
-- **Customer**: Customer information and demographics
-- **Invoice**: Purchase transactions and billing details
-- **InvoiceLine**: Individual items within each purchase
-- **Track**: Music track details and metadata
-- **Album**: Album information and artist relationships
-- **Artist**: Artist/band information
-- **Genre**: Music genre classifications
-- **Employee**: Store employee hierarchy
-- **Playlist & PlaylistTrack**: Music playlist functionality
-
-## 🔧 Tools & Technologies
-
-- **Database Management**: PostgreSQL
-- **Database Administration**: pgAdmin 4
-- **Query Development**: Advanced SQL
-- **Version Control**: Git & GitHub
-- **Documentation**: Markdown
-
-## 📈 Key Insights & Findings
-
-### **Customer Analysis:**
-- Identified top spending customers for VIP programs
-- Analyzed geographic distribution of customer base
-- Determined customer preferences by music genre
-
-### **Sales Performance:**
-- Found optimal cities for promotional events
-- Analyzed revenue patterns across different countries
-- Identified best-performing artists and tracks
-
-### **Business Intelligence:**
-- Provided country-wise genre popularity analysis
-- Created customer segmentation based on spending
-- Generated artist performance metrics
-
-## 🚀 Project Highlights
-
-
-### **📊 Featured Analysis Document:**
-**[SQL Queries & Results Showcase](documentation/SQL_Queries_and_Results.md)** - This comprehensive document demonstrates each business question with:
-- ✅ **SQL Query** with proper formatting
-- ✅ **Sample Results** showing expected output  
-- ✅ **Visual Charts** representing data insights
-- ✅ **Business Impact** explaining real-world value
-
-### **Problem-Solving Approach:**
-1. **Analysis**: Breaking down complex business questions
-2. **Design**: Planning multi-table join strategies
-3. **Implementation**: Writing optimized SQL queries
-4. **Validation**: Testing queries with sample data
-5. **Optimization**: Improving query performance
-
-## 📁 Project Structure
-
-```
-📦 SQL_Music_Store_Analysis/
-├── 📄 README.md                          # This comprehensive guide
-├── 📁 sql/
-│   ├── Music_Store_Query.sql             # All analysis queries
-│   └── Music_Store_database.sql          # Database creation script
-├── 📁 data/
-│   ├── album2.csv                        # Sample album data
-│   └── music store data.zip              # Complete dataset
-├── 📁 documentation/
-│   ├── SQL_Queries_and_Results.md        # ⭐ Complete analysis showcase
-│   ├── Key_Analysis_Results.md           # Business insights summary
-│   ├── Music Store Analysis-Questions.pdf # Project requirements
-│   └── MusicDatabaseSchema.png           # Database diagram
-└── 📁 resources/
-    └── Raw-Music Store Analysis-SQL Project.zip # Original resources
+```bash
+createdb music_store
+pg_restore --no-owner -d music_store sql/Music_Store_database.sql
 ```
 
+Then open `sql/Music_Store_Query.sql` in pgAdmin and run the queries one at a time. The same data is also in `data/` as CSV files.
 
+**Used:** PostgreSQL, joins, subqueries, CTEs, window functions, recursive queries.
 
-
----
-
-## 📞 Contact Information
-
-**Developer**: Nash Dodti  
-**Project Type**: High School Data Analytics Portfolio  
-**Completion Date**: October 2025  
-**Skills Demonstrated**: SQL, Database Analysis, Business Intelligence
-
----
-
+This is a guided practice project. The questions, data and queries come from [Rishabh Mishra's](https://www.youtube.com/@RishabhMishraOfficial) SQL project.
